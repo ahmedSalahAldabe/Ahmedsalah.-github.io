@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Salah Aldeen – Digital Marketing Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0b09;
+    --surface: #141310;
+    --card: #1a1916;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --text: #f0ead8;
+    --text-muted: #8a8070;
+    --text-soft: #c5baa8;
+    --border: rgba(201,168,76,0.2);
+    --accent: #2a2720;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  body.ar {
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    background: linear-gradient(to bottom, rgba(12,11,9,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .lang-btn {
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 0.45rem 1.1rem;
+    border-radius: 2rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+  .lang-btn:hover {
+    background: var(--gold);
+    color: var(--bg);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 6rem 3rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 20% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 30%, rgba(201,168,76,0.04) 0%, transparent 60%);
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at center, black 20%, transparent 80%);
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    color: var(--text-soft);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--bg);
+    padding: 0.85rem 2rem;
+    border-radius: 0.2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.25);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    padding: 0.85rem 2rem;
+    border-radius: 0.2rem;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    width: 1px;
+    height: 3rem;
+    background: linear-gradient(var(--gold), transparent);
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    background: var(--surface);
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.4s;
+    transform-origin: bottom;
+  }
+
+  .exp-card:hover::before { transform: scaleY(1); }
+  .exp-card:hover {
+    background: var(--accent);
+    border-color: rgba(201,168,76,0.4);
+    transform: translateX(4px);
+  }
+
+  body.ar .exp-card:hover { transform: translateX(-4px); }
+  body.ar .exp-card::before { left: auto; right: 0; }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--text);
+  }
+
+  .exp-period {
+    background: var(--gold-dim);
+    color: var(--gold);
+    padding: 0.25rem 0.8rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .exp-company {
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-desc {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .exp-desc li {
+    list-style: none;
+    padding-left: 1rem;
+    position: relative;
+    margin-bottom: 0.3rem;
+  }
+  .exp-desc li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  body.ar .exp-desc li { padding-left: 0; padding-right: 1rem; }
+  body.ar .exp-desc li::before { left: auto; right: 0; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 1.5rem 2rem;
+    transition: all 0.3s;
+  }
+  .skill-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: var(--accent);
+  }
+
+  .skill-name {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .skill-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 1px;
+    transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+    width: 0;
+  }
+
+  .skill-fill.animated { width: var(--w); }
+
+  /* ── SOFT SKILLS ── */
+  .soft-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .soft-tag {
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    padding: 0.55rem 1.3rem;
+    border-radius: 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    background: transparent;
+  }
+  .soft-tag:hover {
+    background: var(--gold-dim);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+  }
+
+  .edu-school {
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .edu-details {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+
+  .edu-gpa {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--gold);
+    text-align: right;
+    line-height: 1;
+  }
+
+  .edu-gpa span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .contact-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 1.8rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    color: inherit;
+  }
+  .contact-item:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--gold-dim);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-value {
+    color: var(--text-soft);
+    font-size: 0.88rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 3rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    background: var(--surface);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 5rem 1.5rem 3rem; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 2rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-gpa { text-align: left; }
+    body.ar .edu-gpa { text-align: right; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" data-en="A.S. Aldabe" data-ar="أ. صالح الدابع">A.S. Aldabe</div>
+  <ul class="nav-links">
+    <li><a href="#about" data-en="About" data-ar="نبذة">About</a></li>
+    <li><a href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a></li>
+    <li><a href="#skills" data-en="Skills" data-ar="المهارات">Skills</a></li>
+    <li><a href="#education" data-en="Education" data-ar="التعليم">Education</a></li>
+    <li><a href="#contact" data-en="Contact" data-ar="التواصل">Contact</a></li>
+    <li><button class="lang-btn" onclick="toggleLang()" id="langBtn">العربية</button></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-tag" data-en="Digital Marketing Specialist · Riyadh, KSA" data-ar="متخصص تسويق رقمي · الرياض، المملكة العربية السعودية">
+      Digital Marketing Specialist · Riyadh, KSA
+    </div>
+    <h1><em data-en="Ahmed" data-ar="أحمد">Ahmed</em><br><span data-en="Salah Aldeen" data-ar="صالح الدين">Salah Aldeen</span></h1>
+    <p class="hero-desc" data-en="A results-driven Digital Marketing Specialist with 3+ years of experience crafting strategies that amplify brand presence, spark engagement, and deliver measurable ROI across digital channels." data-ar="متخصص تسويق رقمي يمتلك أكثر من 3 سنوات من الخبرة في صياغة استراتيجيات تعزز حضور العلامات التجارية، وتحفز التفاعل، وتحقق عائداً استثمارياً ملموساً عبر القنوات الرقمية.">
+      A results-driven Digital Marketing Specialist with 3+ years of experience crafting strategies that amplify brand presence, spark engagement, and deliver measurable ROI across digital channels.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary" data-en="View My Work" data-ar="تصفح خبراتي">View My Work</a>
+      <a href="#contact" class="btn-outline" data-en="Get In Touch" data-ar="تواصل معي">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll" data-en="Scroll" data-ar="انتقل">Scroll</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">3+</div>
+    <div class="stat-label" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">4</div>
+    <div class="stat-label" data-en="Brands Managed" data-ar="علامات تجارية">Brands Managed</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">3.54</div>
+    <div class="stat-label" data-en="GPA Score" data-ar="المعدل التراكمي">GPA Score</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">2</div>
+    <div class="stat-label" data-en="Languages" data-ar="لغات">Languages</div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title" data-en="Experience" data-ar="الخبرات المهنية">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-role" data-en="Content Writer & Social Media Executive" data-ar="كاتب محتوى ومدير تنفيذي لوسائل التواصل الاجتماعي">Content Writer & Social Media Executive</div>
+        <div class="exp-period" data-en="Jan 2025 – Oct 2025" data-ar="يناير 2025 – أكتوبر 2025">Jan 2025 – Oct 2025</div>
+      </div>
+      <div class="exp-company" data-en="Baladi Mart · Qatar (Remote)" data-ar="بلدي مارت · قطر (عن بُعد)">Baladi Mart · Qatar (Remote)</div>
+      <ul class="exp-desc">
+        <li data-en="Crafted compelling posts, push notifications, and marketing materials." data-ar="صياغة منشورات جذابة وإشعارات فورية ومواد تسويقية مقنعة.">Crafted compelling posts, push notifications, and marketing materials.</li>
+        <li data-en="Managed daily operations of all social media accounts." data-ar="إدارة العمليات اليومية لجميع حسابات التواصل الاجتماعي.">Managed daily operations of all social media accounts.</li>
+        <li data-en="Planned, scheduled, and published posts aligned with marketing strategy." data-ar="تخطيط وجدولة ونشر محتوى متوافق مع الاستراتيجية التسويقية.">Planned, scheduled, and published posts aligned with marketing strategy.</li>
+        <li data-en="Monitored platforms for trends, conversations, and growth opportunities." data-ar="رصد المنصات لاكتشاف الاتجاهات والمحادثات وفرص النمو.">Monitored platforms for trends, conversations, and growth opportunities.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-role" data-en="Media Buyer" data-ar="مشتري وسائط إعلامية">Media Buyer</div>
+        <div class="exp-period" data-en="2023 – 2024" data-ar="2023 – 2024">2023 – 2024</div>
+      </div>
+      <div class="exp-company" data-en="Ghayor Store · Sana'a" data-ar="متجر غيور · صنعاء">Ghayor Store · Sana'a</div>
+      <ul class="exp-desc">
+        <li data-en="Planned and executed targeted social media campaigns." data-ar="تخطيط وتنفيذ حملات إعلانية مستهدفة عبر وسائل التواصل الاجتماعي.">Planned and executed targeted social media campaigns.</li>
+        <li data-en="Developed high-quality text, image, and video content." data-ar="تطوير محتوى نصي ومرئي عالي الجودة لمنصات التواصل الاجتماعي.">Developed high-quality text, image, and video content.</li>
+        <li data-en="Tracked key metrics (reach, engagement, conversions) and analyzed results." data-ar="تتبع المقاييس الرئيسية (الوصول، التفاعل، التحويلات) وتحليل النتائج.">Tracked key metrics (reach, engagement, conversions) and analyzed results.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-role" data-en="Digital Marketing Consultant" data-ar="مستشار تسويق رقمي">Digital Marketing Consultant</div>
+        <div class="exp-period" data-en="2022 – 2024" data-ar="2022 – 2024">2022 – 2024</div>
+      </div>
+      <div class="exp-company" data-en="Rash Boutique · Sana'a" data-ar="راش بوتيك · صنعاء">Rash Boutique · Sana'a</div>
+      <ul class="exp-desc">
+        <li data-en="Analyzed clients' existing online presence and identified growth areas." data-ar="تحليل الحضور الرقمي للعملاء وتحديد مجالات النمو.">Analyzed clients' existing online presence and identified growth areas.</li>
+        <li data-en="Created tailored digital marketing plans based on industry trends." data-ar="إعداد خطط تسويق رقمي مخصصة استناداً إلى اتجاهات الصناعة وتحليل الجمهور.">Created tailored digital marketing plans based on industry trends.</li>
+        <li data-en="Managed content creation, ad campaigns, and social media analytics." data-ar="إدارة إنشاء المحتوى والحملات الإعلانية وتحليلات وسائل التواصل الاجتماعي.">Managed content creation, ad campaigns, and social media analytics.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-header">
+        <div class="exp-role" data-en="Social Media Manager" data-ar="مدير وسائل التواصل الاجتماعي">Social Media Manager</div>
+        <div class="exp-period" data-en="2021 – 2023" data-ar="2021 – 2023">2021 – 2023</div>
+      </div>
+      <div class="exp-company" data-en="Mosa Clothes · Remote" data-ar="موسى كلوثز · عن بُعد">Mosa Clothes · Remote</div>
+      <ul class="exp-desc">
+        <li data-en="Created and implemented social media strategies aligned with business goals." data-ar="إنشاء وتنفيذ استراتيجيات وسائل التواصل الاجتماعي المتوافقة مع أهداف العمل.">Created and implemented social media strategies aligned with business goals.</li>
+        <li data-en="Identified and targeted the right audience for each platform." data-ar="تحديد واستهداف الجمهور المناسب لكل منصة تواصل اجتماعي.">Identified and targeted the right audience for each platform.</li>
+        <li data-en="Planned and scheduled posts to maintain consistent brand presence." data-ar="تخطيط وجدولة المنشورات للحفاظ على حضور متسق للعلامة التجارية.">Planned and scheduled posts to maintain consistent brand presence.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface); max-width: 100%; padding: 7rem 0;">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 3rem;">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title" data-en="Skills & Expertise" data-ar="المهارات والخبرات">Skills & Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid" id="skillsGrid">
+    <div class="skill-card reveal">
+      <div class="skill-name" data-en="Content Marketing" data-ar="تسويق المحتوى">Content Marketing</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w: 92%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-name" data-en="Social Media Management" data-ar="إدارة وسائل التواصل الاجتماعي">Social Media Management</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w: 95%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-name" data-en="Data Analysis & Analytics" data-ar="تحليل البيانات والإحصاءات">Data Analysis & Analytics</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w: 80%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-name" data-en="Paid Media & Media Buying" data-ar="الإعلانات المدفوعة وشراء الوسائط">Paid Media & Media Buying</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w: 85%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-name" data-en="Project Management" data-ar="إدارة المشاريع">Project Management</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w: 82%"></div></div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-name" data-en="Digital Strategy & Consulting" data-ar="الاستراتيجية الرقمية والاستشارات">Digital Strategy & Consulting</div>
+      <div class="skill-bar"><div class="skill-fill" style="--w: 88%"></div></div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3.5rem;">
+    <div class="section-header reveal" style="margin-bottom: 2rem;">
+      <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300;" data-en="Soft Skills" data-ar="المهارات الشخصية">Soft Skills</h3>
+    </div>
+    <div class="soft-grid reveal">
+      <span class="soft-tag" data-en="Communication" data-ar="التواصل">Communication</span>
+      <span class="soft-tag" data-en="Creativity" data-ar="الإبداع">Creativity</span>
+      <span class="soft-tag" data-en="Problem-Solving" data-ar="حل المشكلات">Problem-Solving</span>
+      <span class="soft-tag" data-en="Teamwork & Collaboration" data-ar="العمل الجماعي والتعاون">Teamwork & Collaboration</span>
+      <span class="soft-tag" data-en="Time Management" data-ar="إدارة الوقت">Time Management</span>
+      <span class="soft-tag" data-en="Adaptability" data-ar="التكيف والمرونة">Adaptability</span>
+      <span class="soft-tag" data-en="Empathy & Customer Focus" data-ar="التعاطف والتركيز على العميل">Empathy & Customer Focus</span>
+      <span class="soft-tag" data-en="Building Relationships" data-ar="بناء العلاقات">Building Relationships</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title" data-en="Education" data-ar="التعليم">Education</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="edu-card reveal">
+    <div>
+      <div class="edu-degree" data-en="Bachelor of Computer Science" data-ar="بكالوريوس علوم الحاسوب">Bachelor of Computer Science</div>
+      <div class="edu-school" data-en="International University of Technology TwinTech · Sana'a, Yemen" data-ar="الجامعة الدولية للتكنولوجيا تونتيك · صنعاء، اليمن">International University of Technology TwinTech · Sana'a, Yemen</div>
+      <div class="edu-details">
+        <span data-en="2018 – 2022 · Second Class Upper" data-ar="2018 – 2022 · الفئة الثانية العليا">2018 – 2022 · Second Class Upper</span><br>
+        <span data-en="Focus: Mobile App Development · Data Science · Software Engineering" data-ar="التخصص: تطوير تطبيقات الجوال · علم البيانات · هندسة البرمجيات">Focus: Mobile App Development · Data Science · Software Engineering</span>
+      </div>
+    </div>
+    <div>
+      <div class="edu-gpa">
+        3.54
+        <span data-en="GPA" data-ar="المعدل">GPA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface); max-width: 100%; padding: 7rem 0;">
+<div style="max-width: 1100px; margin: 0 auto; padding: 0 3rem;">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title" data-en="Get In Touch" data-ar="تواصل معي">Get In Touch</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-grid">
+    <a href="mailto:a6me7salah@gmail.com" class="contact-item reveal">
+      <div class="contact-icon">✉</div>
+      <div>
+        <div class="contact-label" data-en="Email" data-ar="البريد الإلكتروني">Email</div>
+        <div class="contact-value">a6me7salah@gmail.com</div>
+      </div>
+    </a>
+    <a href="tel:+966504876583" class="contact-item reveal">
+      <div class="contact-icon">☎</div>
+      <div>
+        <div class="contact-label" data-en="Phone" data-ar="الهاتف">Phone</div>
+        <div class="contact-value">+966 504876583</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/ahmed-salah-aldabe-770a421bb" target="_blank" class="contact-item reveal">
+      <div class="contact-icon">in</div>
+      <div>
+        <div class="contact-label" data-en="LinkedIn" data-ar="لينكد إن">LinkedIn</div>
+        <div class="contact-value" data-en="ahmed-salah-aldabe" data-ar="ahmed-salah-aldabe">ahmed-salah-aldabe</div>
+      </div>
+    </a>
+    <a href="https://www.facebook.com/share/1Avzw1VpHm/" target="_blank" class="contact-item reveal">
+      <div class="contact-icon">f</div>
+      <div>
+        <div class="contact-label" data-en="Facebook" data-ar="فيسبوك">Facebook</div>
+        <div class="contact-value" data-en="Ahmed Salah Aldabe" data-ar="أحمد صالح الدابع">Ahmed Salah Aldabe</div>
+      </div>
+    </a>
+  </div>
+</div>
+</section>
+
+<footer>
+  <span data-en="© 2025 Ahmed Salah Aldeen Murshed Aldabe · Digital Marketing Specialist" data-ar="© 2025 أحمد صالح الدين مرشد الدابع · متخصص تسويق رقمي">
+    © 2025 Ahmed Salah Aldeen Murshed Aldabe · Digital Marketing Specialist
+  </span>
+</footer>
+
+<script>
+// ── LANGUAGE TOGGLE ──
+let currentLang = 'en';
+
+function toggleLang() {
+  currentLang = currentLang === 'en' ? 'ar' : 'en';
+  const body = document.body;
+  const btn = document.getElementById('langBtn');
+  const html = document.documentElement;
+
+  if (currentLang === 'ar') {
+    body.classList.add('ar');
+    html.setAttribute('lang', 'ar');
+    html.setAttribute('dir', 'rtl');
+    btn.textContent = 'English';
+  } else {
+    body.classList.remove('ar');
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+    btn.textContent = 'العربية';
+  }
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const text = el.getAttribute('data-' + currentLang);
+    if (text) el.textContent = text;
+  });
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+        // Animate skill bars
+        entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+          bar.classList.add('animated');
+        });
+      }, 80 * i);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Also observe skill fills for individual cards
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelector('.skill-fill')?.classList.add('animated');
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.skill-card').forEach(el => skillObserver.observe(el));
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
